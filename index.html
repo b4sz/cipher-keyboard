@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Cipher Keyboard</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  direction: rtl;
+  background: #111;
+  color: #fff;
+  padding: 20px;
+}
+textarea {
+  width: 100%;
+  height: 150px;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+button {
+  font-size: 16px;
+  padding: 10px;
+  margin: 5px 0;
+  width: 100%;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>⌨️ كيبورد التشفير</h2>
+
+<textarea id="input" placeholder="اكتب هنا..."></textarea>
+
+<button onclick="toNumbers()">تحويل من حروف → أرقام</button>
+<button onclick="toLetters()">تحويل من أرقام → حروف</button>
+<button onclick="copyText()">نسخ الناتج</button>
+
+<textarea id="output" placeholder="الناتج يظهر هنا..."></textarea>
+
+<script>
+const letters = {
+"ا":1,"ب":2,"ت":3,"ث":4,"ج":5,"ح":6,"خ":7,"د":8,"ذ":9,
+"ر":10,"ز":11,"س":12,"ش":13,"ص":14,"ض":15,"ط":16,"ظ":17,
+"ع":18,"غ":19,"ف":20,"ق":21,"ك":22,"ل":23,"م":24,"ن":25,
+"ه":26,"و":27,"ي":28,"ء":0,"ى":29
+};
+
+const numbers = {};
+for (let key in letters) numbers[letters[key]] = key;
+
+function toNumbers() {
+  let text = document.getElementById("input").value;
+  let result = text.split(" ").map(word =>
+    word.split("").map(ch =>
+      letters[ch] !== undefined ? letters[ch] : ch
+    ).join("-")
+  ).join(" | ");
+  document.getElementById("output").value = result;
+}
+
+function toLetters() {
+  let text = document.getElementById("input").value;
+  let result = text.split("|").map(word =>
+    word.trim().split("-").map(num =>
+      numbers[num] !== undefined ? numbers[num] : num
+    ).join("")
+  ).join(" ");
+  document.getElementById("output").value = result;
+}
+
+function copyText() {
+  let out = document.getElementById("output");
+  out.select();
+  document.execCommand("copy");
+  alert("تم النسخ ✅");
+}
+</script>
+
+</body>
+</html>
